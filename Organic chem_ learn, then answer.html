@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Organic chem: learn, then answer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#eef3f1;--panel:#fff;--ink:#16313a;--mute:#5a6f75;--line:#c9d6d3;--acc:#0f766e;--acc-ink:#fff;--hi:#f2c94c;--ok:#1d7a46;--bad:#b4412f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101b1e;--panel:#17272b;--ink:#e6f0ee;--mute:#93aaa9;--line:#2c4247;--acc:#4fd1c0;--acc-ink:#07201d;--hi:#e0b93a;--ok:#5fd08d;--bad:#ff8a73}}
+:root[data-theme="dark"]{--bg:#101b1e;--panel:#17272b;--ink:#e6f0ee;--mute:#93aaa9;--line:#2c4247;--acc:#4fd1c0;--acc-ink:#07201d;--hi:#e0b93a;--ok:#5fd08d;--bad:#ff8a73}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:110px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:12px 16px 10px;max-width:640px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ttl{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.menu{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 1rem inherit;font-family:inherit}
+.bar{height:8px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{max-width:640px;margin:0 auto;padding:6px 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{margin:0 0 10px;font-size:1.4rem;line-height:1.2;font-weight:800}
+.card p{margin:10px 0}.card ul,.card ol{padding-left:22px;margin:10px 0}.card li{margin:6px 0}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--hi);color:#16313a;margin-bottom:10px}
+.q{font-size:1.25rem;font-weight:600;line-height:1.35;margin:0 0 14px}
+.opt{display:block;width:100%;text-align:left;min-height:56px;margin:10px 0;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
+.fb{margin-top:14px;padding:14px;border-radius:12px;border-left:6px solid var(--line);background:var(--bg)}
+.fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:600}
+.tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:1rem}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:9}
+.dock button{display:block;width:100%;max-width:608px;margin:0 auto;min-height:56px;border-radius:14px;border:0;background:var(--acc);color:var(--acc-ink);font:800 1.1rem inherit;font-family:inherit}
+.dock[hidden]{display:none}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet[hidden]{display:none}.sheet .in{max-width:640px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;margin:8px 0;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:600 1.05rem inherit;font-family:inherit;text-align:left}
+.row small{color:var(--mute);font-weight:400}.row.cur{border-color:var(--acc)}
+button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="ttl" id="ttl"></div><button class="menu" id="menu">Menu</button></div><div class="bar"><i id="bar"></i></div></header>
+<main><div class="card" id="card"></div></main>
+<div class="dock" id="dock" hidden><button id="act"></button></div>
+<div class="sheet" id="sheet" hidden><div class="in"><h2>Pick where to go</h2><p style="color:var(--mute)">Each lesson teaches a little, then asks you a question right away.</p><div id="list"></div><button class="menu" id="close" style="margin-top:12px;width:100%;min-height:52px">Close</button></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const L=(t,h)=>({k:"L",t,h});
+const Q=(q,o,a,e,x)=>({k:"Q",q,o,a,e,x});
+const U=[
+{t:"1. Naming basics",s:[
+L("Every name has three parts",`<p>A name tells you three things:</p><ul><li><b>Stem:</b> how many carbons are in the chain</li><li><b>Ending:</b> the functional group, the part that does the chemistry</li><li><b>Prefixes:</b> anything else attached, with numbers</li></ul><p>Example: <b>propan-2-ol</b>. <b>prop</b> = 3 carbons, <b>an</b> = single bonds, <b>2-ol</b> = an OH on carbon 2.</p>`),
+L("Learn the stems",`<p>These count the carbons:</p><div class="chips"><span>1 meth</span><span>2 eth</span><span>3 prop</span><span>4 but</span><span>5 pent</span><span>6 hex</span><span>7 hept</span><span>8 oct</span></div><p>Four carbons, no group at all, is <b>butane</b>.</p>`),
+Q("A chain of five carbons uses which stem?",["meth","but","pent","hex"],2,"pent = 5 (pentagon has 5 sides)."),
+L("Which group gets the ending?",`<p>If a molecule has two groups, the <b>higher one</b> gets the ending. The other becomes a prefix.</p><div class="tw"><table><tr><th>Group</th><th>Ending</th></tr><tr><td>Acid</td><td>-oic acid</td></tr><tr><td>Acid halide</td><td>-oyl halide</td></tr><tr><td>Anhydride</td><td>-oic anhydride</td></tr><tr><td>Amide</td><td>-amide</td></tr><tr><td>Nitrile</td><td>-nitrile</td></tr><tr><td>Aldehyde</td><td>-al</td></tr><tr><td>Ketone</td><td>-one</td></tr><tr><td>Alcohol</td><td>-ol</td></tr><tr><td>Thiol</td><td>-thiol</td></tr><tr><td>Amine</td><td>-amine</td></tr></table></div><p>The list goes from highest (top) to lowest (bottom).</p>`),
+Q("A molecule has a ketone and an alcohol. Which gets the ending?",["The alcohol (-ol)","The ketone (-one)","Both","Neither"],1,"Ketone ranks above alcohol, so the ketone gets -one and the OH becomes “hydroxy-”."),
+Q("Which ranks higher in naming?",["Alcohol","Aldehyde","They tie","Amine"],1,"Aldehyde is above alcohol on the list."),
+L("Numbering the chain",`<ol><li>Pick the <b>longest chain</b> that holds the group.</li><li>Number from the end <b>nearest the group</b>.</li><li>Put other groups in front, <b>alphabetical</b>, with their numbers.</li></ol><p>Example: CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>OH. Longest chain with OH = 4 carbons. OH end is carbon 1, so the methyl is on 3: <b>3-methyl-1-butanol</b>.</p>`),
+Q("Name CH₃CH(CH₃)CH₂CH₂OH",["3-Methyl-1-butanol","2-Methyl-4-butanol","3-Methylbutanal","Isopentane"],0,"Number from the OH end: OH is 1, methyl is 3.")]},
+{t:"2. Alcohols",s:[
+L("Naming alcohols",`<p>Drop the <b>-e</b> from the alkane, add <b>-ol</b>, and number so the OH gets the lowest number.</p><p>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH → propane → <b>1-propanol</b> (propan-1-ol).</p>`),
+Q("Name CH₃CH₂CH₂OH",["Propanal","1-Propanol","2-Propanol","Propanoic acid"],1,"3 carbons, OH on the end carbon."),
+Q("Name CH₃CH(OH)CH₃",["1-Propanol","2-Propanol","Propanone","Isopropane"],1,"OH on the middle carbon = carbon 2."),
+L("Rings and multiple OH groups",`<ul><li>OH on a ring: the OH carbon is <b>1</b>, and the “1” is not written. Cyclohexane + OH = <b>cyclohexanol</b>.</li><li>Two OH = <b>diol</b>, three = <b>triol</b>. Here the <b>-e is kept</b>: 1,2-ethanediol, 1,2,3-propanetriol (glycerol).</li></ul>`),
+Q("Name HOCH₂CH₂OH",["Ethanol","1,2-Ethanediol","Diethanol","Ethanediol-1"],1,"Two OH groups = diol, and the -e of ethane stays."),
+Q("A six-carbon ring with one OH is named:",["Cyclohexanol","1-Cyclohexanol","Hexanol","Phenol"],0,"Ring OH is carbon 1 by definition, so no number is written."),
+L("Classifying: 1°, 2°, 3°",`<p>Look at the carbon that holds the OH and count the <b>carbons attached to it</b>:</p><ul><li>1 carbon → <b>primary</b></li><li>2 carbons → <b>secondary</b></li><li>3 carbons → <b>tertiary</b></li></ul>`),
+Q("(CH₃)₃C–OH is a:",["Primary alcohol","Secondary alcohol","Tertiary alcohol","Phenol"],2,"The OH carbon has three carbons attached.",1),
+L("Common names",`<p>Name the whole carbon group as one alkyl group, then add the word <b>alcohol</b>: CH<sub>3</sub>OH = <b>methyl alcohol</b>, CH<sub>3</sub>CH<sub>2</sub>OH = <b>ethyl alcohol</b>.</p>`),
+Q("What is the common name of CH₃CH₂OH?",["Methyl alcohol","Ethyl alcohol","Ethane alcohol","Propyl alcohol"],1,"Two carbons = ethyl, then “alcohol.”")]},
+{t:"3. Phenols, thiols, ethers",s:[
+L("Phenols",`<p>A phenol has an OH on a <b>benzene ring</b>. The parent name is <b>phenol</b>, the OH carbon is 1 (not written), and you number toward the next substituent. Methylphenols are called <b>cresols</b>.</p>`),
+Q("A benzene ring has OH on carbon 1 and CH₃ on carbon 4. Name it:",["4-Methylphenol","1-Methylphenol","Methylbenzenol","p-Methylbenzene"],0,"Phenol is the parent, so OH is 1 and the methyl is at 4."),
+Q("Which one can NOT be dehydrated?",["Ethanol","2-Propanol","Phenol","1-Butanol"],2,"Phenols cannot be dehydrated, but alcohols can.",1),
+L("Thiols",`<p>A thiol is an alcohol with <b>S</b> in place of O (an –SH group). Named like alcohols, but the ending is <b>-thiol</b> and the -e stays: CH<sub>3</sub>CH<sub>2</sub>SH = <b>ethanethiol</b>. They smell strongly.</p>`),
+Q("Name CH₃CH₂SH",["Ethanol","Ethanethiol","Thioethane","Ethylsulfide"],1,"Ethane + thiol."),
+L("Ethers",`<p>An ether is R–O–R′.</p><ul><li><b>Common name:</b> the two groups alphabetically + “ether”. Same groups → <b>di</b>-: dimethyl ether.</li><li><b>IUPAC:</b> the shorter side becomes an <b>alkoxy</b> prefix and the longer chain is the parent: CH<sub>3</sub>CH<sub>2</sub>O–butane = <b>1-ethoxybutane</b>.</li></ul>`),
+Q("Name CH₃OCH₃",["Dimethyl ether","Methoxymethane alcohol","Ethanol","Methyl methyl"],0,"Two identical groups: use di."),
+Q("Name CH₃OCH₂CH₃ (common name)",["Ethyl methyl ether","Methyl ethyl ether","Methoxyethanol","Propyl ether"],0,"Alphabetical: ethyl comes before methyl."),
+Q("Name CH₃CH₂OCH₂CH₂CH₂CH₃ (IUPAC)",["1-Ethoxybutane","1-Butoxyethane","Ethyl butanol","Hexane ether"],0,"Longer chain (butane) is the parent, ethoxy is the prefix.")]},
+{t:"4. Aldehydes and ketones",s:[
+L("Aldehydes",`<p>The C=O is at the <b>end</b> of the chain and has an H: R–CHO. Drop the -e, add <b>-al</b>. It is always carbon 1, so <b>no number</b>.</p><p>HCHO = <b>methanal</b> (formaldehyde), CH<sub>3</sub>CHO = <b>ethanal</b>. On a ring, add <b>-carbaldehyde</b>.</p>`),
+Q("Name CH₃CH₂CH₂CHO",["Butanol","Butanal","Butanone","Propanal"],1,"4 carbons counting the CHO carbon, ending -al."),
+Q("A cyclohexane ring with a –CHO group is:",["Cyclohexanal","Cyclohexanecarbaldehyde","Hexanal","Cyclohexanone"],1,"Ring + CHO = -carbaldehyde."),
+Q("Name HCHO",["Methanal","Methanol","Methanone","Methanoic acid"],0,"1 carbon, aldehyde: methanal (common name formaldehyde)."),
+L("Ketones",`<p>The C=O is <b>in the middle</b>, between two carbons: R–CO–R′. Drop the -e, add <b>-one</b>, and number so the C=O gets the lowest number.</p><p>Propanone is better known as <b>acetone</b>.</p>`),
+Q("Name CH₃COCH₂CH₃",["Butanal","Butanone","2-Butanol","Propanone"],1,"4 carbons, ketone. The number 2 is not needed for butanone."),
+Q("Name CH₃COCH₂CH₂CH₃",["Pentanal","2-Pentanone","3-Pentanone","Pentan-1-one"],1,"Number so the C=O gets the lowest number: 2."),
+Q("What is the IUPAC name for acetone?",["Ethanone","Propanone","Butanone","Propanal"],1,"Three carbons with C=O in the middle.",1),
+L("Making them: oxidation",`<p>Alcohol oxidation ladder:</p><ul><li><b>1° alcohol → aldehyde</b> (use PCC or Swern so it stops here) → carboxylic acid</li><li><b>2° alcohol → ketone</b></li></ul>`),
+Q("Which reagent turns a 1° alcohol into an aldehyde and stops?",["LiAlH₄","PCC","H₂SO₄ at 180 °C","Water"],1,"PCC (or Swern) stops at the aldehyde.",1)]},
+{t:"5. Amines",s:[
+L("Classifying amines",`<p>Different from alcohols! Count the carbon groups on the <b>nitrogen</b>:</p><ul><li>1 group (R–NH<sub>2</sub>) → <b>primary</b></li><li>2 groups → <b>secondary</b></li><li>3 groups → <b>tertiary</b></li></ul><p>So tert-butylamine is a <b>primary</b> amine, even though its carbon is tertiary.</p>`),
+Q("CH₃–NH–CH₃ is a:",["Primary amine","Secondary amine","Tertiary amine","Amide"],1,"Two carbon groups on N.",1),
+L("Common names for amines",`<p>List the groups on N alphabetically, then <b>amine</b>, all as one word. Same groups → di/tri: <b>dimethylamine</b>, <b>ethylamine</b>.</p>`),
+Q("Name CH₃CH₂NH₂ (common)",["Ethylamine","Ethanamide","Aminoethyl","Ethanol"],0,"Ethyl group + amine."),
+L("IUPAC names for amines",`<p>Longest chain on the N, drop -e, add <b>-amine</b>, number from the N end: CH<sub>3</sub>CH(NH<sub>2</sub>)CH<sub>2</sub>CH<sub>3</sub> = <b>2-butanamine</b>.</p><p>A group on the <b>nitrogen itself</b> gets <b>N-</b>: CH<sub>3</sub>NH–CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = <b>N-methyl-2-butanamine</b>.</p>`),
+Q("Name CH₃CH(NH₂)CH₂CH₃",["1-Butanamine","2-Butanamine","Butanamide","N-Methylpropanamine"],1,"NH₂ is on carbon 2."),
+Q("Name CH₃CH₂NHCH₃",["N-Methylethanamine","Methylethanol","2-Methylethanamine","Ethylmethanamide"],0,"Ethanamine is the parent. The CH₃ sits on N, so use N-."),
+Q("Name (CH₃)₂N–CH₂CH₂CH₃",["N,N-Dimethyl-1-propanamine","Dimethylpropanamide","1,1-Dimethylpropane","Tripropylamine"],0,"Two methyls on N: N,N-dimethyl."),
+Q("Name a benzene ring with –NH₂:",["Aniline","Phenol","Benzamide","Benzylamine"],0,"The simplest aromatic amine is aniline.")]},
+{t:"6. Amides and nitriles",s:[
+L("Amides",`<p>Start from the acid name and change <b>-oic acid → -amide</b>. Ethanoic acid → <b>ethanamide</b> (acetamide). Benzoic acid → <b>benzamide</b>.</p><p>A group on the nitrogen gets <b>N-</b>, same as amines: <b>N-methylpropanamide</b>.</p>`),
+Q("Name CH₃CH₂CONH₂",["Propanamide","Propanamine","Propanal","Ethanamide"],0,"3 carbons including C=O, ending -amide."),
+Q("Name CH₃CONHCH₃",["N-Methylethanamide","Methylethanamine","Propanamide","N-Ethylmethanamide"],0,"Ethanamide, with a methyl on N."),
+Q("Benzoic acid becomes which amide?",["Benzamide","Benzamine","Phenamide","Benzanal"],0,"-oic/-ic acid → -amide."),
+L("Nitriles",`<p>The <b>C of C≡N counts</b> as carbon 1 of the chain. Add <b>-nitrile</b> to the alkane name: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>C≡N = <b>butanenitrile</b>.</p><ul><li>On a ring: <b>-carbonitrile</b></li><li>If a carboxylic acid is also present: nitrile becomes <b>cyano-</b> prefix (3-cyanopropanoic acid)</li></ul>`),
+Q("Name CH₃CH₂C≡N",["Propanenitrile","Butanenitrile","Propanamide","Ethanenitrile"],0,"The nitrile carbon counts: 3 carbons total."),
+Q("Cyclohexane with –C≡N is:",["Cyclohexanenitrile","Cyclohexanecarbonitrile","Cyanocyclohexane acid","Hexanenitrile"],1,"Ring + nitrile = -carbonitrile."),
+Q("A molecule has both –COOH and –C≡N. The nitrile is named:",["-nitrile ending","cyano- prefix","amino- prefix","oxo- prefix"],1,"The acid ranks higher, so the nitrile becomes cyano-.")]},
+{t:"7. Acid halides and anhydrides",s:[
+L("Acid halides",`<p>Take the acid name. Change <b>-ic acid → -yl</b>, then add the halide: ethanoic acid → <b>ethanoyl chloride</b>. The C=O carbon is 1, so no number is needed for it.</p>`),
+Q("Name CH₃COCl",["Ethanoyl chloride","Ethanoic chloride","Chloroethanone","Ethyl chloride"],0,"Ethanoic acid → ethanoyl, plus chloride."),
+Q("Name CH₃CH₂CH₂COBr",["Butanoyl bromide","Butyl bromide","Bromobutanone","Butanoic bromide"],0,"4 carbons, -yl, then bromide."),
+L("Anhydrides",`<p><b>Anhydride = without water.</b> Two carboxylic acids join and lose H<sub>2</sub>O: R–CO–O–CO–R.</p><p>Change “acid” to “anhydride”: ethanoic acid → <b>ethanoic anhydride</b> (acetic anhydride). Two <b>different</b> acids make a mixed anhydride, named alphabetically: <b>acetic formic anhydride</b>.</p>`),
+Q("Name (CH₃CH₂CO)₂O",["Propanoic anhydride","Diethyl ether","Propanoyl oxide","Propanoic ester"],0,"Two propanoic acids joined: propanoic anhydride."),
+Q("CH₃CO–O–CHO is named:",["Ethanoic methanoic anhydride","Ethyl formate","Diacetic oxide","Acetyl formate ether"],0,"Mixed anhydride: both acid names, alphabetical (ethanoic before methanoic)."),
+Q("Adding water to an anhydride gives:",["Two carboxylic acids","An ester","An amide","An alcohol"],0,"Water puts back what was lost when it formed.",1)]},
+{t:"8. Key reactions",s:[
+L("Alcohol dehydration",`<p>Heating an alcohol with H<sub>2</sub>SO<sub>4</sub> removes water:</p><ul><li><b>180 °C</b> → <b>alkene</b> (water leaves one molecule)</li><li><b>140 °C</b> → <b>ether</b> (two alcohols combine)</li></ul>`),
+Q("Ethanol + H₂SO₄ at 140 °C mainly gives:",["An alkene","An ether","An aldehyde","An acid"],1,"Lower temperature, two molecules join: ether.",1),
+Q("Ethanol + H₂SO₄ at 180 °C mainly gives:",["An alkene","An ether","A ketone","An amide"],0,"Higher temperature, one molecule loses water: alkene.",1),
+L("What anhydrides do",`<ul><li>+ <b>water</b> → two carboxylic acids</li><li>+ <b>alcohol</b> → <b>ester</b> + carboxylic acid</li><li>+ <b>ammonia</b> (2 NH<sub>3</sub>) → <b>amide</b> + ammonium salt</li></ul><p>They are less reactive than acyl chlorides.</p>`),
+Q("An anhydride + an alcohol gives:",["Two acids","An ester and an acid","An ether","An amide"],1,"This is alcoholysis.",1),
+Q("An anhydride + 2 NH₃ gives:",["An amide and an ammonium carboxylate","Two alcohols","An ester","A nitrile"],0,"This is ammonolysis.",1),
+L("Boiling points",`<p>For similar mass: <b>alkane &lt; aldehyde/ketone &lt; amine &lt; alcohol</b>. Alcohols hydrogen-bond strongly (O–H). Aldehydes and ketones can’t bond to each other, so they boil lower.</p>`),
+Q("Which boils higher?",["Propanal","1-Propanol","Butane","They are equal"],1,"1-Propanol has O–H hydrogen bonds.",1)]}
+];
+const NAMING=U.flatMap(u=>u.s.filter(s=>s.k==="Q"&&!s.x));
+let S={u:0,i:0},F=null,done=false;
+try{const v=JSON.parse(localStorage.getItem("oc2")||"null");if(v&&U[v.u])S=v}catch(e){}
+const save=()=>{try{localStorage.setItem("oc2",JSON.stringify(S))}catch(e){}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function dock(txt,fn){const d=$("#dock");if(!txt){d.hidden=true;return}d.hidden=false;$("#act").textContent=txt;$("#act").onclick=fn}
+function show(){
+  const list=F?F.list:U[S.u].s,i=F?F.i:S.i,c=$("#card");
+  $("#ttl").textContent=F?"Long naming quiz":U[S.u].t;
+  $("#bar").style.width=Math.round(100*Math.min(i,list.length)/list.length)+"%";
+  window.scrollTo(0,0);done=false;
+  if(i>=list.length){
+    if(F){const miss=F.miss;c.innerHTML=`<h2>You got ${F.sc} of ${list.length}</h2><p>${miss.length?"Go back to the lesson for any you missed:":"Perfect. You’re ready."}</p>`+(miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:"");dock("Back to menu",()=>{F=null;menu()});return}
+    const last=S.u===U.length-1;
+    c.innerHTML=`<h2>Lesson done</h2><p>${last?"That’s every lesson. Now try the long naming quiz.":"Nice work. Next up: "+U[S.u+1].t.slice(3)+"."}</p>`;
+    dock(last?"Start long naming quiz":"Next lesson",()=>{if(last)startF();else{S={u:S.u+1,i:0};save();show()}});return}
+  const it=list[i];
+  if(it.k==="L"){c.innerHTML=`<span class="tag">Learn</span><h2>${it.t}</h2>${it.h}`;dock("Got it",next);return}
+  c.innerHTML=`<span class="tag">${F?"Question "+(i+1)+" of "+list.length:"Your turn"}</span><div class="q">${it.q}</div>`+it.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")+`<div id="fb" aria-live="polite"></div>`;
+  dock(null);
+  c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(done)return;done=true;const k=+b.dataset.k,ok=k===it.a;
+    if(F){if(ok)F.sc++;else F.miss.push(it.q)}
+    c.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.k===it.a)x.classList.add("ok")});
+    if(!ok)b.classList.add("bad");
+    $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Right.":"Not quite."}</b> ${it.e}</div>`;
+    dock("Continue",next);
+  });
+}
+function next(){if(F)F.i++;else{S.i++;save()}show()}
+function startF(){F={list:shuffle(NAMING),i:0,sc:0,miss:[]};$("#sheet").hidden=true;show()}
+function menu(){
+  const l=$("#list");
+  l.innerHTML=U.map((u,k)=>`<button class="row ${!F&&k===S.u?"cur":""}" data-u="${k}"><span>${u.t}</span><small>${u.s.length} steps</small></button>`).join("")+`<button class="row" id="fq"><span>Long naming quiz</span><small>${NAMING.length} questions</small></button>`;
+  l.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{F=null;S={u:+b.dataset.u,i:0};save();$("#sheet").hidden=true;show()});
+  $("#fq").onclick=startF;$("#sheet").hidden=false;
+}
+$("#menu").onclick=menu;$("#close").onclick=()=>{$("#sheet").hidden=true};
+show();
+</script>
+</body>
+</html>
