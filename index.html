@@ -3,35 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Organic chem: learn, then answer</title>
+<title>organic chem: simple lessons</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#eef3f1;--panel:#fff;--ink:#16313a;--mute:#5a6f75;--line:#c9d6d3;--acc:#0f766e;--acc-ink:#fff;--hi:#f2c94c;--ok:#1d7a46;--bad:#b4412f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101b1e;--panel:#17272b;--ink:#e6f0ee;--mute:#93aaa9;--line:#2c4247;--acc:#4fd1c0;--acc-ink:#07201d;--hi:#e0b93a;--ok:#5fd08d;--bad:#ff8a73}}
-:root[data-theme="dark"]{--bg:#101b1e;--panel:#17272b;--ink:#e6f0ee;--mute:#93aaa9;--line:#2c4247;--acc:#4fd1c0;--acc-ink:#07201d;--hi:#e0b93a;--ok:#5fd08d;--bad:#ff8a73}
+--bg:#f4f4f5;--panel:#fff;--ink:#27272a;--mute:#71717a;--line:#d4d4d8;--acc:#52525b;--acc-ink:#fff;--hi:#e4e4e7;--ok:#3f7d58;--bad:#b45454;--eg:#f0f0f2;--wn:#e9e9ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#18181b;--panel:#232326;--ink:#f4f4f5;--mute:#a1a1aa;--line:#3f3f46;--acc:#d4d4d8;--acc-ink:#18181b;--hi:#3f3f46;--ok:#6fbf8a;--bad:#e08a8a;--eg:#2c2c30;--wn:#34343a}}
+:root[data-theme="dark"]{--bg:#18181b;--panel:#232326;--ink:#f4f4f5;--mute:#a1a1aa;--line:#3f3f46;--acc:#d4d4d8;--acc-ink:#18181b;--hi:#3f3f46;--ok:#6fbf8a;--bad:#e08a8a;--eg:#2c2c30;--wn:#34343a}
 *,*::before,*::after{box-sizing:inherit}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:110px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);padding:12px 16px 10px;max-width:640px;margin:0 auto}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ttl{font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.ttl{font-weight:800;font-size:1.15rem}
 .menu{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 1rem inherit;font-family:inherit}
 .bar{height:8px;background:var(--line);border-radius:6px;margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
 main{max-width:640px;margin:0 auto;padding:6px 16px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 h2{margin:0 0 10px;font-size:1.4rem;line-height:1.2;font-weight:800}
-.card p{margin:10px 0}.card ul,.card ol{padding-left:22px;margin:10px 0}.card li{margin:6px 0}
-.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--hi);color:#16313a;margin-bottom:10px}
-.q{font-size:1.25rem;font-weight:600;line-height:1.35;margin:0 0 14px}
+.card p{margin:10px 0}.card ul,.card ol{padding-left:22px;margin:10px 0}.card li{margin:8px 0}
+.tag{display:inline-block;font-size:.85rem;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--hi);color:var(--ink);margin-bottom:10px}
+.eg,.wn{border-radius:12px;padding:12px 14px;margin:14px 0}
+.eg{background:var(--eg)}.wn{background:var(--wn)}
+.eg b:first-child,.wn b:first-child{display:block;margin-bottom:4px}
+.q{font-size:1.2rem;font-weight:600;line-height:1.4;margin:0 0 14px}
 .opt{display:block;width:100%;text-align:left;min-height:56px;margin:10px 0;padding:12px 16px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);font:inherit;font-size:1.05rem}
 .opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}
 .opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 15%,transparent)}
 .fb{margin-top:14px;padding:14px;border-radius:12px;border-left:6px solid var(--line);background:var(--bg)}
 .fb.ok{border-color:var(--ok)}.fb.bad{border-color:var(--bad)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 12px;font-weight:600}
 .tw{overflow-x:auto;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:1rem}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
 .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:9}
@@ -41,136 +43,39 @@ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);white
 .sheet[hidden]{display:none}.sheet .in{max-width:640px;margin:0 auto}
 .row{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:58px;margin:8px 0;padding:10px 16px;border:2px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font:600 1.05rem inherit;font-family:inherit;text-align:left}
 .row small{color:var(--mute);font-weight:400}.row.cur{border-color:var(--acc)}
-button:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.mas{display:flex;align-items:center;gap:12px;margin:4px 0 12px}.mas svg{flex:none}.bub{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:.95rem;color:var(--mute);line-height:1.4}
+.pop{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.pop[hidden]{display:none}
+.popc{background:var(--panel);border-radius:20px;padding:24px 20px;max-width:340px;width:100%;text-align:center;border:1px solid var(--line)}
+.popc img{width:170px;height:170px;object-fit:cover;border-radius:18px}
+.popc h3{margin:12px 0 4px;font-size:1.3rem}.popc p{margin:0 0 16px;color:var(--mute)}
+.popc button{min-height:52px;width:100%;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font:800 1.05rem inherit;font-family:inherit}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="ttl" id="ttl"></div><button class="menu" id="menu">Menu</button></div><div class="bar"><i id="bar"></i></div></header>
 <main><div class="card" id="card"></div></main>
 <div class="dock" id="dock" hidden><button id="act"></button></div>
-<div class="sheet" id="sheet" hidden><div class="in"><h2>Pick where to go</h2><p style="color:var(--mute)">Each lesson teaches a little, then asks you a question right away.</p><div id="list"></div><button class="menu" id="close" style="margin-top:12px;width:100%;min-height:52px">Close</button></div></div>
+<div class="sheet" id="sheet" hidden><div class="in"><h2>Pick where to go</h2><p style="color:var(--mute)">Every lesson explains in plain words, shows a worked example, then asks you a question.</p><div id="list"></div><button class="menu" id="close" style="margin-top:12px;width:100%;min-height:52px">Close</button></div></div>
+<div class="pop" id="pop" hidden><div class="popc" role="dialog" aria-modal="true" aria-labelledby="pt"><div id="pst"></div><h3 id="pt">Oops!</h3><p id="pm"></p><button id="pok">Okay, got it</button></div></div>
 <script>
 const $=s=>document.querySelector(s);
 const L=(t,h)=>({k:"L",t,h});
 const Q=(q,o,a,e,x)=>({k:"Q",q,o,a,e,x});
-const U=[
-{t:"1. Naming basics",s:[
-L("Every name has three parts",`<p>A name tells you three things:</p><ul><li><b>Stem:</b> how many carbons are in the chain</li><li><b>Ending:</b> the functional group, the part that does the chemistry</li><li><b>Prefixes:</b> anything else attached, with numbers</li></ul><p>Example: <b>propan-2-ol</b>. <b>prop</b> = 3 carbons, <b>an</b> = single bonds, <b>2-ol</b> = an OH on carbon 2.</p>`),
-L("Learn the stems",`<p>These count the carbons:</p><div class="chips"><span>1 meth</span><span>2 eth</span><span>3 prop</span><span>4 but</span><span>5 pent</span><span>6 hex</span><span>7 hept</span><span>8 oct</span></div><p>Four carbons, no group at all, is <b>butane</b>.</p>`),
-Q("A chain of five carbons uses which stem?",["meth","but","pent","hex"],2,"pent = 5 (pentagon has 5 sides)."),
-L("Which group gets the ending?",`<p>If a molecule has two groups, the <b>higher one</b> gets the ending. The other becomes a prefix.</p><div class="tw"><table><tr><th>Group</th><th>Ending</th></tr><tr><td>Acid</td><td>-oic acid</td></tr><tr><td>Acid halide</td><td>-oyl halide</td></tr><tr><td>Anhydride</td><td>-oic anhydride</td></tr><tr><td>Amide</td><td>-amide</td></tr><tr><td>Nitrile</td><td>-nitrile</td></tr><tr><td>Aldehyde</td><td>-al</td></tr><tr><td>Ketone</td><td>-one</td></tr><tr><td>Alcohol</td><td>-ol</td></tr><tr><td>Thiol</td><td>-thiol</td></tr><tr><td>Amine</td><td>-amine</td></tr></table></div><p>The list goes from highest (top) to lowest (bottom).</p>`),
-Q("A molecule has a ketone and an alcohol. Which gets the ending?",["The alcohol (-ol)","The ketone (-one)","Both","Neither"],1,"Ketone ranks above alcohol, so the ketone gets -one and the OH becomes “hydroxy-”."),
-Q("Which ranks higher in naming?",["Alcohol","Aldehyde","They tie","Amine"],1,"Aldehyde is above alcohol on the list."),
-L("Numbering the chain",`<ol><li>Pick the <b>longest chain</b> that holds the group.</li><li>Number from the end <b>nearest the group</b>.</li><li>Put other groups in front, <b>alphabetical</b>, with their numbers.</li></ol><p>Example: CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>2</sub>OH. Longest chain with OH = 4 carbons. OH end is carbon 1, so the methyl is on 3: <b>3-methyl-1-butanol</b>.</p>`),
-Q("Name CH₃CH(CH₃)CH₂CH₂OH",["3-Methyl-1-butanol","2-Methyl-4-butanol","3-Methylbutanal","Isopentane"],0,"Number from the OH end: OH is 1, methyl is 3.")]},
-{t:"2. Alcohols",s:[
-L("Naming alcohols",`<p>Drop the <b>-e</b> from the alkane, add <b>-ol</b>, and number so the OH gets the lowest number.</p><p>CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH → propane → <b>1-propanol</b> (propan-1-ol).</p>`),
-Q("Name CH₃CH₂CH₂OH",["Propanal","1-Propanol","2-Propanol","Propanoic acid"],1,"3 carbons, OH on the end carbon."),
-Q("Name CH₃CH(OH)CH₃",["1-Propanol","2-Propanol","Propanone","Isopropane"],1,"OH on the middle carbon = carbon 2."),
-L("Rings and multiple OH groups",`<ul><li>OH on a ring: the OH carbon is <b>1</b>, and the “1” is not written. Cyclohexane + OH = <b>cyclohexanol</b>.</li><li>Two OH = <b>diol</b>, three = <b>triol</b>. Here the <b>-e is kept</b>: 1,2-ethanediol, 1,2,3-propanetriol (glycerol).</li></ul>`),
-Q("Name HOCH₂CH₂OH",["Ethanol","1,2-Ethanediol","Diethanol","Ethanediol-1"],1,"Two OH groups = diol, and the -e of ethane stays."),
-Q("A six-carbon ring with one OH is named:",["Cyclohexanol","1-Cyclohexanol","Hexanol","Phenol"],0,"Ring OH is carbon 1 by definition, so no number is written."),
-L("Classifying: 1°, 2°, 3°",`<p>Look at the carbon that holds the OH and count the <b>carbons attached to it</b>:</p><ul><li>1 carbon → <b>primary</b></li><li>2 carbons → <b>secondary</b></li><li>3 carbons → <b>tertiary</b></li></ul>`),
-Q("(CH₃)₃C–OH is a:",["Primary alcohol","Secondary alcohol","Tertiary alcohol","Phenol"],2,"The OH carbon has three carbons attached.",1),
-L("Common names",`<p>Name the whole carbon group as one alkyl group, then add the word <b>alcohol</b>: CH<sub>3</sub>OH = <b>methyl alcohol</b>, CH<sub>3</sub>CH<sub>2</sub>OH = <b>ethyl alcohol</b>.</p>`),
-Q("What is the common name of CH₃CH₂OH?",["Methyl alcohol","Ethyl alcohol","Ethane alcohol","Propyl alcohol"],1,"Two carbons = ethyl, then “alcohol.”")]},
-{t:"3. Phenols, thiols, ethers",s:[
-L("Phenols",`<p>A phenol has an OH on a <b>benzene ring</b>. The parent name is <b>phenol</b>, the OH carbon is 1 (not written), and you number toward the next substituent. Methylphenols are called <b>cresols</b>.</p>`),
-Q("A benzene ring has OH on carbon 1 and CH₃ on carbon 4. Name it:",["4-Methylphenol","1-Methylphenol","Methylbenzenol","p-Methylbenzene"],0,"Phenol is the parent, so OH is 1 and the methyl is at 4."),
-Q("Which one can NOT be dehydrated?",["Ethanol","2-Propanol","Phenol","1-Butanol"],2,"Phenols cannot be dehydrated, but alcohols can.",1),
-L("Thiols",`<p>A thiol is an alcohol with <b>S</b> in place of O (an –SH group). Named like alcohols, but the ending is <b>-thiol</b> and the -e stays: CH<sub>3</sub>CH<sub>2</sub>SH = <b>ethanethiol</b>. They smell strongly.</p>`),
-Q("Name CH₃CH₂SH",["Ethanol","Ethanethiol","Thioethane","Ethylsulfide"],1,"Ethane + thiol."),
-L("Ethers",`<p>An ether is R–O–R′.</p><ul><li><b>Common name:</b> the two groups alphabetically + “ether”. Same groups → <b>di</b>-: dimethyl ether.</li><li><b>IUPAC:</b> the shorter side becomes an <b>alkoxy</b> prefix and the longer chain is the parent: CH<sub>3</sub>CH<sub>2</sub>O–butane = <b>1-ethoxybutane</b>.</li></ul>`),
-Q("Name CH₃OCH₃",["Dimethyl ether","Methoxymethane alcohol","Ethanol","Methyl methyl"],0,"Two identical groups: use di."),
-Q("Name CH₃OCH₂CH₃ (common name)",["Ethyl methyl ether","Methyl ethyl ether","Methoxyethanol","Propyl ether"],0,"Alphabetical: ethyl comes before methyl."),
-Q("Name CH₃CH₂OCH₂CH₂CH₂CH₃ (IUPAC)",["1-Ethoxybutane","1-Butoxyethane","Ethyl butanol","Hexane ether"],0,"Longer chain (butane) is the parent, ethoxy is the prefix.")]},
-{t:"4. Aldehydes and ketones",s:[
-L("Aldehydes",`<p>The C=O is at the <b>end</b> of the chain and has an H: R–CHO. Drop the -e, add <b>-al</b>. It is always carbon 1, so <b>no number</b>.</p><p>HCHO = <b>methanal</b> (formaldehyde), CH<sub>3</sub>CHO = <b>ethanal</b>. On a ring, add <b>-carbaldehyde</b>.</p>`),
-Q("Name CH₃CH₂CH₂CHO",["Butanol","Butanal","Butanone","Propanal"],1,"4 carbons counting the CHO carbon, ending -al."),
-Q("A cyclohexane ring with a –CHO group is:",["Cyclohexanal","Cyclohexanecarbaldehyde","Hexanal","Cyclohexanone"],1,"Ring + CHO = -carbaldehyde."),
-Q("Name HCHO",["Methanal","Methanol","Methanone","Methanoic acid"],0,"1 carbon, aldehyde: methanal (common name formaldehyde)."),
-L("Ketones",`<p>The C=O is <b>in the middle</b>, between two carbons: R–CO–R′. Drop the -e, add <b>-one</b>, and number so the C=O gets the lowest number.</p><p>Propanone is better known as <b>acetone</b>.</p>`),
-Q("Name CH₃COCH₂CH₃",["Butanal","Butanone","2-Butanol","Propanone"],1,"4 carbons, ketone. The number 2 is not needed for butanone."),
-Q("Name CH₃COCH₂CH₂CH₃",["Pentanal","2-Pentanone","3-Pentanone","Pentan-1-one"],1,"Number so the C=O gets the lowest number: 2."),
-Q("What is the IUPAC name for acetone?",["Ethanone","Propanone","Butanone","Propanal"],1,"Three carbons with C=O in the middle.",1),
-L("Making them: oxidation",`<p>Alcohol oxidation ladder:</p><ul><li><b>1° alcohol → aldehyde</b> (use PCC or Swern so it stops here) → carboxylic acid</li><li><b>2° alcohol → ketone</b></li></ul>`),
-Q("Which reagent turns a 1° alcohol into an aldehyde and stops?",["LiAlH₄","PCC","H₂SO₄ at 180 °C","Water"],1,"PCC (or Swern) stops at the aldehyde.",1)]},
-{t:"5. Amines",s:[
-L("Classifying amines",`<p>Different from alcohols! Count the carbon groups on the <b>nitrogen</b>:</p><ul><li>1 group (R–NH<sub>2</sub>) → <b>primary</b></li><li>2 groups → <b>secondary</b></li><li>3 groups → <b>tertiary</b></li></ul><p>So tert-butylamine is a <b>primary</b> amine, even though its carbon is tertiary.</p>`),
-Q("CH₃–NH–CH₃ is a:",["Primary amine","Secondary amine","Tertiary amine","Amide"],1,"Two carbon groups on N.",1),
-L("Common names for amines",`<p>List the groups on N alphabetically, then <b>amine</b>, all as one word. Same groups → di/tri: <b>dimethylamine</b>, <b>ethylamine</b>.</p>`),
-Q("Name CH₃CH₂NH₂ (common)",["Ethylamine","Ethanamide","Aminoethyl","Ethanol"],0,"Ethyl group + amine."),
-L("IUPAC names for amines",`<p>Longest chain on the N, drop -e, add <b>-amine</b>, number from the N end: CH<sub>3</sub>CH(NH<sub>2</sub>)CH<sub>2</sub>CH<sub>3</sub> = <b>2-butanamine</b>.</p><p>A group on the <b>nitrogen itself</b> gets <b>N-</b>: CH<sub>3</sub>NH–CH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> = <b>N-methyl-2-butanamine</b>.</p>`),
-Q("Name CH₃CH(NH₂)CH₂CH₃",["1-Butanamine","2-Butanamine","Butanamide","N-Methylpropanamine"],1,"NH₂ is on carbon 2."),
-Q("Name CH₃CH₂NHCH₃",["N-Methylethanamine","Methylethanol","2-Methylethanamine","Ethylmethanamide"],0,"Ethanamine is the parent. The CH₃ sits on N, so use N-."),
-Q("Name (CH₃)₂N–CH₂CH₂CH₃",["N,N-Dimethyl-1-propanamine","Dimethylpropanamide","1,1-Dimethylpropane","Tripropylamine"],0,"Two methyls on N: N,N-dimethyl."),
-Q("Name a benzene ring with –NH₂:",["Aniline","Phenol","Benzamide","Benzylamine"],0,"The simplest aromatic amine is aniline.")]},
-{t:"6. Amides and nitriles",s:[
-L("Amides",`<p>Start from the acid name and change <b>-oic acid → -amide</b>. Ethanoic acid → <b>ethanamide</b> (acetamide). Benzoic acid → <b>benzamide</b>.</p><p>A group on the nitrogen gets <b>N-</b>, same as amines: <b>N-methylpropanamide</b>.</p>`),
-Q("Name CH₃CH₂CONH₂",["Propanamide","Propanamine","Propanal","Ethanamide"],0,"3 carbons including C=O, ending -amide."),
-Q("Name CH₃CONHCH₃",["N-Methylethanamide","Methylethanamine","Propanamide","N-Ethylmethanamide"],0,"Ethanamide, with a methyl on N."),
-Q("Benzoic acid becomes which amide?",["Benzamide","Benzamine","Phenamide","Benzanal"],0,"-oic/-ic acid → -amide."),
-L("Nitriles",`<p>The <b>C of C≡N counts</b> as carbon 1 of the chain. Add <b>-nitrile</b> to the alkane name: CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>C≡N = <b>butanenitrile</b>.</p><ul><li>On a ring: <b>-carbonitrile</b></li><li>If a carboxylic acid is also present: nitrile becomes <b>cyano-</b> prefix (3-cyanopropanoic acid)</li></ul>`),
-Q("Name CH₃CH₂C≡N",["Propanenitrile","Butanenitrile","Propanamide","Ethanenitrile"],0,"The nitrile carbon counts: 3 carbons total."),
-Q("Cyclohexane with –C≡N is:",["Cyclohexanenitrile","Cyclohexanecarbonitrile","Cyanocyclohexane acid","Hexanenitrile"],1,"Ring + nitrile = -carbonitrile."),
-Q("A molecule has both –COOH and –C≡N. The nitrile is named:",["-nitrile ending","cyano- prefix","amino- prefix","oxo- prefix"],1,"The acid ranks higher, so the nitrile becomes cyano-.")]},
-{t:"7. Acid halides and anhydrides",s:[
-L("Acid halides",`<p>Take the acid name. Change <b>-ic acid → -yl</b>, then add the halide: ethanoic acid → <b>ethanoyl chloride</b>. The C=O carbon is 1, so no number is needed for it.</p>`),
-Q("Name CH₃COCl",["Ethanoyl chloride","Ethanoic chloride","Chloroethanone","Ethyl chloride"],0,"Ethanoic acid → ethanoyl, plus chloride."),
-Q("Name CH₃CH₂CH₂COBr",["Butanoyl bromide","Butyl bromide","Bromobutanone","Butanoic bromide"],0,"4 carbons, -yl, then bromide."),
-L("Anhydrides",`<p><b>Anhydride = without water.</b> Two carboxylic acids join and lose H<sub>2</sub>O: R–CO–O–CO–R.</p><p>Change “acid” to “anhydride”: ethanoic acid → <b>ethanoic anhydride</b> (acetic anhydride). Two <b>different</b> acids make a mixed anhydride, named alphabetically: <b>acetic formic anhydride</b>.</p>`),
-Q("Name (CH₃CH₂CO)₂O",["Propanoic anhydride","Diethyl ether","Propanoyl oxide","Propanoic ester"],0,"Two propanoic acids joined: propanoic anhydride."),
-Q("CH₃CO–O–CHO is named:",["Ethanoic methanoic anhydride","Ethyl formate","Diacetic oxide","Acetyl formate ether"],0,"Mixed anhydride: both acid names, alphabetical (ethanoic before methanoic)."),
-Q("Adding water to an anhydride gives:",["Two carboxylic acids","An ester","An amide","An alcohol"],0,"Water puts back what was lost when it formed.",1)]},
-{t:"8. Key reactions",s:[
-L("Alcohol dehydration",`<p>Heating an alcohol with H<sub>2</sub>SO<sub>4</sub> removes water:</p><ul><li><b>180 °C</b> → <b>alkene</b> (water leaves one molecule)</li><li><b>140 °C</b> → <b>ether</b> (two alcohols combine)</li></ul>`),
-Q("Ethanol + H₂SO₄ at 140 °C mainly gives:",["An alkene","An ether","An aldehyde","An acid"],1,"Lower temperature, two molecules join: ether.",1),
-Q("Ethanol + H₂SO₄ at 180 °C mainly gives:",["An alkene","An ether","A ketone","An amide"],0,"Higher temperature, one molecule loses water: alkene.",1),
-L("What anhydrides do",`<ul><li>+ <b>water</b> → two carboxylic acids</li><li>+ <b>alcohol</b> → <b>ester</b> + carboxylic acid</li><li>+ <b>ammonia</b> (2 NH<sub>3</sub>) → <b>amide</b> + ammonium salt</li></ul><p>They are less reactive than acyl chlorides.</p>`),
-Q("An anhydride + an alcohol gives:",["Two acids","An ester and an acid","An ether","An amide"],1,"This is alcoholysis.",1),
-Q("An anhydride + 2 NH₃ gives:",["An amide and an ammonium carboxylate","Two alcohols","An ester","A nitrile"],0,"This is ammonolysis.",1),
-L("Boiling points",`<p>For similar mass: <b>alkane &lt; aldehyde/ketone &lt; amine &lt; alcohol</b>. Alcohols hydrogen-bond strongly (O–H). Aldehydes and ketones can’t bond to each other, so they boil lower.</p>`),
-Q("Which boils higher?",["Propanal","1-Propanol","Butane","They are equal"],1,"1-Propanol has O–H hydrogen bonds.",1)]}
-];
-const NAMING=U.flatMap(u=>u.s.filter(s=>s.k==="Q"&&!s.x));
-let S={u:0,i:0},F=null,done=false;
-try{const v=JSON.parse(localStorage.getItem("oc2")||"null");if(v&&U[v.u])S=v}catch(e){}
-const save=()=>{try{localStorage.setItem("oc2",JSON.stringify(S))}catch(e){}};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function dock(txt,fn){const d=$("#dock");if(!txt){d.hidden=true;return}d.hidden=false;$("#act").textContent=txt;$("#act").onclick=fn}
-function show(){
-  const list=F?F.list:U[S.u].s,i=F?F.i:S.i,c=$("#card");
-  $("#ttl").textContent=F?"Long naming quiz":U[S.u].t;
-  $("#bar").style.width=Math.round(100*Math.min(i,list.length)/list.length)+"%";
-  window.scrollTo(0,0);done=false;
-  if(i>=list.length){
-    if(F){const miss=F.miss;c.innerHTML=`<h2>You got ${F.sc} of ${list.length}</h2><p>${miss.length?"Go back to the lesson for any you missed:":"Perfect. You’re ready."}</p>`+(miss.length?`<ul>${miss.map(m=>`<li>${m}</li>`).join("")}</ul>`:"");dock("Back to menu",()=>{F=null;menu()});return}
-    const last=S.u===U.length-1;
-    c.innerHTML=`<h2>Lesson done</h2><p>${last?"That’s every lesson. Now try the long naming quiz.":"Nice work. Next up: "+U[S.u+1].t.slice(3)+"."}</p>`;
-    dock(last?"Start long naming quiz":"Next lesson",()=>{if(last)startF();else{S={u:S.u+1,i:0};save();show()}});return}
-  const it=list[i];
-  if(it.k==="L"){c.innerHTML=`<span class="tag">Learn</span><h2>${it.t}</h2>${it.h}`;dock("Got it",next);return}
-  c.innerHTML=`<span class="tag">${F?"Question "+(i+1)+" of "+list.length:"Your turn"}</span><div class="q">${it.q}</div>`+it.o.map((o,k)=>`<button class="opt" data-k="${k}">${o}</button>`).join("")+`<div id="fb" aria-live="polite"></div>`;
-  dock(null);
-  c.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-    if(done)return;done=true;const k=+b.dataset.k,ok=k===it.a;
-    if(F){if(ok)F.sc++;else F.miss.push(it.q)}
-    c.querySelectorAll(".opt").forEach(x=>{if(+x.dataset.k===it.a)x.classList.add("ok")});
-    if(!ok)b.classList.add("bad");
-    $("#fb").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"Right.":"Not quite."}</b> ${it.e}</div>`;
-    dock("Continue",next);
-  });
-}
-function next(){if(F)F.i++;else{S.i++;save()}show()}
-function startF(){F={list:shuffle(NAMING),i:0,sc:0,miss:[]};$("#sheet").hidden=true;show()}
-function menu(){
-  const l=$("#list");
-  l.innerHTML=U.map((u,k)=>`<button class="row ${!F&&k===S.u?"cur":""}" data-u="${k}"><span>${u.t}</span><small>${u.s.length} steps</small></button>`).join("")+`<button class="row" id="fq"><span>Long naming quiz</span><small>${NAMING.length} questions</small></button>`;
-  l.querySelectorAll("[data-u]").forEach(b=>b.onclick=()=>{F=null;S={u:+b.dataset.u,i:0};save();$("#sheet").hidden=true;show()});
-  $("#fq").onclick=startF;$("#sheet").hidden=false;
-}
-$("#menu").onclick=menu;$("#close").onclick=()=>{$("#sheet").hidden=true};
-show();
-</script>
-</body>
-</html>
+const EG=(h)=>`<div class="eg"><b>Example</b>${h}</div>`;
+const WN=(h)=>`<div class="wn"><b>Watch out</b>${h}</div>`;
+const eyes=(x,y,m)=>m==="cheer"?`<path d="M${x-13} ${y+2}q4.5 -7 9 0M${x+4} ${y+2}q4.5 -7 9 0" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`:`<circle cx="${x-9}" cy="${y}" r="3" fill="var(--ink)"/><circle cx="${x+9}" cy="${y}" r="3" fill="var(--ink)"/>`;
+const mouth=(x,y,m)=>m==="cheer"?`<path d="M${x-6} ${y}q6 10 12 0z" fill="var(--ink)"/>`:m==="oops"?`<path d="M${x-6} ${y+3}q3 -4 6 0t6 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M${x-5} ${y}q5 5 10 0" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>`;
+const mochi=m=>`<svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><ellipse cx="25" cy="73" rx="8" ry="4" fill="var(--line)"/><ellipse cx="55" cy="73" rx="8" ry="4" fill="var(--line)"/><ellipse cx="40" cy="46" rx="30" ry="25" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/><ellipse cx="22" cy="54" rx="6" ry="4" fill="var(--line)"/><ellipse cx="58" cy="54" rx="6" ry="4" fill="var(--line)"/>${eyes(40,45,m)}${mouth(40,54,m)}<path d="M33 22q-3 -10 4 -13M47 22q3 -10 -4 -13" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/></svg>`;
+const flasky=m=>`<svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true"><path d="M31 8h18v4H31z" fill="var(--line)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 12h14v18l17 33c3 6 -1 12 -8 12H24c-7 0 -11 -6 -8 -12l17 -33z" fill="var(--panel)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/><path d="M26 50h28l9 17c2 4 0 7 -5 7H22c-5 0 -7 -3 -5 -7z" fill="var(--line)"/>${eyes(40,55,m)}${mouth(40,63,m)}<circle cx="18" cy="36" r="2.5" fill="var(--line)"/><circle cx="62" cy="30" r="3.5" fill="var(--line)"/><circle cx="58" cy="42" r="2" fill="var(--line)"/></svg>`;
+let mc=0,ac=0;
+const pick=a=>a[ac++%a.length];
+const mas=(txt,m)=>`<div class="mas">${(mc++%2?flasky:mochi)(m)}<div class="bub">${txt}</div></div>`;
+const AFL=["You’re doing better than you think.","One small step at a time.","Take your time. There’s no rush.","You don’t have to get it all today.","Being here already counts.","Slow and steady works."];
+const AFY=["Yes! Your brain is warming up.","Look at you go.","That one’s locked in.","You’ve got this.","Every right answer is practice.","Proud of you."];
+const AFN=["That’s okay. Mistakes are how it sticks.","Not yet, and that’s completely fine.","You’re learning, not failing.","Read the reason and you’ll get it next time.","Take a breath. One question at a time.","Even good students miss these at first."];
+const AFD=["You finished a lesson. That counts.","Small steps still get you there.","Be proud of yourself for showing up.","Rest if you need to. You’re doing well."];
+const inky=`<svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><ellipse cx="60" cy="113" rx="28" ry="5" fill="var(--line)"/><ellipse cx="22" cy="90" rx="9" ry="14" fill="#3f3f46"/><ellipse cx="98" cy="90" rx="9" ry="14" fill="#3f3f46"/><ellipse cx="60" cy="66" rx="42" ry="46" fill="#3f3f46"/><g><circle cx="44" cy="56" r="12" fill="#fff"/><circle cx="44" cy="56" r="8" fill="#6f9a7c"/><circle cx="44" cy="57" r="4.5" fill="#18181b"/><circle cx="46.5" cy="54" r="1.8" fill="#fff"/><circle cx="76" cy="56" r="12" fill="#fff"/><circle cx="76" cy="56" r="8" fill="#6f9a7c"/><circle cx="76" cy="57" r="4.5" fill="#18181b"/><circle cx="78.5" cy="54" r="1.8" fill="#fff"/></g><ellipse cx="60" cy="74" rx="4" ry="2.6" fill="#27272a"/><path d="M52 84q8 -5 16 0" fill="none" stroke="#a1a1aa" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const yay=`<svg viewBox="0 0 120 120" width="150" height="150" aria-hidden="true"><ellipse cx="60" cy="113" rx="28" ry="5" fill="var(--line)"/><ellipse cx="20" cy="70" rx="9" ry="15" fill="#c4c4ca" transform="rotate(-25 20 70)"/><ellipse cx="100" cy="70" rx="9" ry="15" fill="#c4c4ca" transform="rotate(25 100 70)"/><ellipse cx="60" cy="68" rx="40" ry="44" fill="#d4d4d8"/><ellipse cx="60" cy="98" rx="22" ry="14" fill="#f4f4f5"/><g><circle cx="45" cy="50" r="11" fill="#fff"/><circle cx="45" cy="50" r="7" fill="#6f9a7c"/><circle cx="45" cy="50" r="4" fill="#18181b"/><circle cx="47" cy="48" r="1.6" fill="#fff"/><circle cx="75" cy="50" r="11" fill="#fff"/><circle cx="75" cy="50" r="7" fill="#6f9a7c"/><circle cx="75" cy="50" r="4" fill="#18181b"/><circle cx="77" cy="48" r="1.6" fill="#fff"/></g><path d="M44 66q16 28 32 0z" fill="#3f3f46"/><path d="M52 76q8 7 16 0" fill="#a1a1aa"/></svg>`;
+const IMG_OOPS="data:image/jpeg;base64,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
